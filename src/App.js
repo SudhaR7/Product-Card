@@ -1,24 +1,21 @@
-import logo from './logo.svg';
+import { createContext, useState } from 'react';
 import './App.css';
-
+import Content from './components/Content';
+// import Render from './components/Render';
+export let UserContext=createContext()
 function App() {
+  let [user,setUser]=useState({uname:'Sudha',email:'sudha@gmail.com'})
+  
+  let UserContext=createContext()
+  console.log(UserContext);
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <UserContext.Provider value={{user}}>
+      <div className="App">
+      <Content/>
+      </div>
+    </UserContext.Provider>
+    
   );
 }
 
